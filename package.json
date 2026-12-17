@@ -1,0 +1,37 @@
+{
+  "name": "@klarion/mcp",
+  "version": "1.0.0",
+  "description": "Official zero-dependency MCP stdio bridge and Agent Skill for Klarion Guard Cloud (https://klarion.sh).",
+  "type": "module",
+  "bin": {
+    "klarion-mcp": "./bin/klarion-mcp.mjs"
+  },
+  "files": [
+    "bin/klarion-mcp.mjs",
+    "skills/klarion-guard/SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "klarion",
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "anti-ai",
+    "cursor",
+    "claude-code",
+    "agent-skill"
+  ],
+  "homepage": "https://klarion.sh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klarionsh/klarion-mcp.git"
+  },
+  "license": "MIT"
+}
