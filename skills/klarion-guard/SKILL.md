@@ -21,7 +21,7 @@ Follow these exact rules whenever wiring **Klarion Guard** (`https://klarion.sh`
 
 1. Call `klarion_list_sites` to check whether the site already exists.
 2. If not, call `klarion_create_site` with `name`, bare `origin` (e.g. `https://api.example.com`), `stack` and `integrationMode: "middleware"`.
-3. Store the returned one-time `edgeSecret` strictly in environment variables (`.env` / platform secret manager) — **never** hardcode it in source files or commit it to git.
+3. Store the returned one-time `edgeSecret` strictly in environment variables (`.env` or your platform secret manager). Never hardcode it in source files or commit it to git.
 4. Scan the repository's real routes first so honeypots **never collide** with real endpoints (e.g. skip `/openapi.json` or `/graphql` as decoys if the app serves them publicly).
 5. Allowlist inbound third-party webhooks (Stripe, GitHub, Slack, Twilio) and uptime health paths (`/healthz`, `/up`) so server-to-server traffic bypasses AI scoring.
 

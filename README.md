@@ -1,18 +1,16 @@
 # @klarion/mcp
 
-Official zero-dependency **Model Context Protocol (MCP)** bridge and **Agent Skill** for **Klarion Guard** (`https://klarion.sh`).
+MCP stdio bridge and coding-agent skill for [Klarion Guard](https://klarion.sh).
 
-Connect Claude Code, Cursor, Codex, Antigravity or Windsurf to your Klarion Guard workspace so your coding agent can provision sites, install the right SDK, arm collision-safe honeypots, inspect warnings and export Suricata rules autonomously.
+Lets Claude Code, Cursor, Codex and Antigravity manage sites, configure routes and honeypots, run simulated attacks and inspect warnings in your Klarion workspace.
 
-## Prerequisites
+## Setup
 
-Generate a workspace MCP API key (`kg_mcp_...`) in your Klarion Guard dashboard under **Integrations → MCP Access**.
+Create a workspace MCP token (`kg_mcp_...`) in the Klarion dashboard under **Integrations -> MCP Access**.
 
----
+### Streamable HTTP
 
-## Option A: Native Streamable HTTP (Recommended)
-
-Klarion Guard exposes a native MCP 2025-03-26 Streamable HTTP server at `https://klarion.sh/mcp`:
+Klarion Guard serves MCP 2025-03-26 directly over HTTP at `https://klarion.sh/mcp`:
 
 ```json
 {
@@ -27,9 +25,9 @@ Klarion Guard exposes a native MCP 2025-03-26 Streamable HTTP server at `https:/
 }
 ```
 
-## Option B: Stdio Bridge (`npx -y @klarion/mcp`)
+### Stdio Bridge
 
-For MCP clients that expect a local stdio command:
+For clients that expect a local stdio process:
 
 ```json
 {
@@ -46,28 +44,17 @@ For MCP clients that expect a local stdio command:
 }
 ```
 
----
+## Agent Skill
 
-## Install the Agent Skill (`SKILL.md`)
+Copy `skills/klarion-guard/SKILL.md` into your agent's skills directory (for example `~/.agents/skills/klarion-guard/SKILL.md` or `.cursor/rules/`).
 
-Copy `skills/klarion-guard/SKILL.md` into your agent's skills directory (for example `~/.agents/skills/klarion-guard/SKILL.md` or `.cursor/rules/`), then ask your coding agent:
+## Tools
 
-> *"Add Klarion Guard protection to this app, allowlist my Stripe webhook and run an attack simulation."*
-
-## Available MCP Tools
-
-| Tool | Purpose |
-| :--- | :--- |
-| `klarion_list_sites` | List enrolled sites, active modes and live telemetry |
-| `klarion_create_site` | Provision a site and receive its one-time HMAC edge secret |
-| `klarion_get_site_config` | Inspect active routes, budgets, decoys and allowlists |
-| `klarion_add_route` / `klarion_remove_route` | Manage route budgets, strict methods and step-up auth |
-| `klarion_configure_honeypots` | Configure collision-safe polymorphic decoys and canary traps |
-| `klarion_apply_preset` | Apply stack presets with automatic route-collision pruning |
-| `klarion_toggle_lockdown` | Arm or clear emergency route lockdowns |
-| `klarion_simulate_attack` | Run an isolated synthetic AI probe against your site policy |
-| `klarion_list_warnings` / `klarion_list_visitors` | Inspect active warnings, threat actors and canary replays |
-| `klarion_configure_siem` / `klarion_export_suricata_rules` | Wire Splunk/Slack/CEF/EVE webhooks and export Suricata 7+ rules |
+- `klarion_list_sites` / `klarion_create_site` / `klarion_get_site_config`
+- `klarion_add_route` / `klarion_remove_route` / `klarion_apply_preset`
+- `klarion_configure_honeypots` / `klarion_toggle_lockdown`
+- `klarion_simulate_attack` / `klarion_list_warnings` / `klarion_list_visitors`
+- `klarion_configure_siem` / `klarion_export_suricata_rules`
 
 ## License
 
